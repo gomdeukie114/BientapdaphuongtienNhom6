@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Những Đốm Sáng Kiên Cường Trong Màn Đêm Đô Thị</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=EB+Garamond:wght@700&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --ink: #0e0d0b;
+    --paper: #f5f0e8;
+    --paper-dark: #ede6d6;
+    --gold: #c8963e;
+    --gold-light: #e8b96a;
+    --amber: #8b5e0a;
+    --night: #1a1710;
+    --night-deep: #0c0b08;
+    --smoke: rgba(14,13,11,0.55);
+    --serif-body: "Times New Roman", Times, serif;
+    --font-title: "Montserrat", sans-serif;
+    --font-chapter: "EB Garamond", Georgia, serif;
+    --font-quote: "Courier Prime", "Special Elite", monospace;
+    --max-w: 880px;
+    --col-gap: 3rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif-body);
+    font-size: 22px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.72s ease, transform 0.72s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem auto;
+    max-width: var(--max-w);
+  }
+  .rule::before, .rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .rule-icon { color: var(--gold); font-size: 1rem; }
+  /* header */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--night-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("https://i.ibb.co/s9NhZ8yh/DSC02834.jpg");
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    will-change: transform;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10,9,6,0.25) 0%, rgba(10,9,6,0.1) 35%, rgba(10,9,6,0.55) 70%, rgba(10,9,6,0.92) 100%);
+    z-index: 1;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 120% 100% at 50% 100%, transparent 40%, rgba(10,9,6,0.5) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-skyline { display: none; }
+  .hero-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #c0392b, var(--gold), #c0392b);
+    z-index: 10;
+  }
+  .hero-masthead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1.4rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(10,9,6,0.6) 0%, transparent 100%);
+  }
+  .hero-masthead-brand {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+  }
+  .hero-masthead-tag {
+    font-family: var(--font-title);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,150,62,0.45);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 0 0 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .hero-ornament::before, .hero-ornament::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .hero-ornament-icon {
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+  }
+  .hero-kicker {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+  .hero-kicker::before { display: none; }
+  .hero h1 {
+    font-family: var(--font-chapter);
+    font-weight: 700;
+    font-size: clamp(44px, 8vw, 80px);
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.7);
+    margin-bottom: 2rem;
+    max-width: 900px;
+    padding: 0 2rem;
+  }
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.8rem;
+    position: relative;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .hero-divider::before { left: -12px; }
+  .hero-divider::after { right: -12px; }
+  .hero-sub {
+    font-family: var(--serif-body);
+    font-size: 22px;
+    color: rgba(245,240,232,0.85);
+    max-width: 680px;
+    line-height: 1.7;
+    font-style: italic;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(200,150,62,0.7);
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100%{transform:translateX(-50%) translateY(0);}
+    50%{transform:translateX(-50%) translateY(8px);}
+  }
+  .article-wrap {
+    background: var(--paper);
+    position: relative;
+  }
+  .article-wrap::before {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+  .chapter-heading {
+    max-width: var(--max-w);
+    margin: 4rem auto 2rem;
+    padding: 0 2rem;
+  }
+  .chapter-heading h2 {
+    font-family: var(--font-chapter);
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.25;
+    color: var(--night);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.75rem;
+  }
+  .interview-block {
+    font-family: "Times New Roman", Times, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.8;
+    background: var(--paper-dark);
+    border-left: 4px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+  .interview-block::before {
+    content: "\201C";
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -0.8rem;
+    left: 0.75rem;
+    font-family: Georgia, serif;
+    font-style: normal;
+    line-height: 1;
+  }
+  .interview-speaker {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: "Times New Roman", Times, serif;
+    font-style: normal;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+  .photo-bg-section {
+    position: relative;
+    background: var(--night-deep);
+    padding: 6rem 2rem;
+    overflow: hidden;
+  }
+  .photo-bg-img {
+    position: absolute;
+    inset: 0;
+    background: url("https://i.ibb.co/3Qq8WXw/background.jpg") center/cover no-repeat;
+    filter: brightness(0.45) saturate(0.8);
+    will-change: transform;
+  }
+  .photo-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12,11,8,0.6), rgba(12,11,8,0.3) 50%, rgba(12,11,8,0.7));
+  }
+  .photo-bg-content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    color: var(--paper);
+  }
+  .photo-bg-content p {
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+  .photo-bg-content .interview-block {
+    background: rgba(255,255,255,0.07);
+    border-left-color: var(--gold-light);
+    color: rgba(245,240,232,0.9);
+  }
+  .infographic {
+    background: var(--night);
+    color: var(--paper);
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+  }
+  .infographic-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .infographic-title {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+  }
+  .infographic h3 {
+    font-family: var(--font-chapter);
+    font-weight: 700;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .infographic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  @media (max-width: 640px) { .infographic-grid { grid-template-columns: 1fr; } }
+  .timeline-title, .chart-title {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .timeline-wrap { position: relative; }
+  .timeline-entry {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.4rem;
+  }
+  .timeline-entry:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(200,150,62,0.35);
+  }
+  .t-dot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 0.55em;
+    box-shadow: 0 0 8px rgba(200,150,62,0.6);
+  }
+  .t-time {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+  .t-desc {
+    font-size: 17px;
+    color: rgba(245,240,232,0.75);
+  }
+  .chart-bar-row { margin-bottom: 1.8rem; }
+  .bar-label {
+    font-size: 16px;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .bar-label strong { color: var(--gold-light); font-family: var(--font-title); }
+  .bar-track {
+    height: 28px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    transition: width 1s cubic-bezier(.23,1,.32,1);
+  }
+  .bar-fill.normal { background: linear-gradient(to right, var(--amber), var(--gold)); }
+  .bar-fill.special { background: linear-gradient(to right, #d4940a, var(--gold-light)); }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .stat-box {
+    background: rgba(200,150,62,0.08);
+    border: 1px solid rgba(200,150,62,0.2);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .stat-box:hover {
+    background: rgba(200,150,62,0.16);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .stat-val {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .stat-lbl {
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.3;
+  }
+  .audio-wrap {
+    max-width: var(--max-w);
+    margin: 3rem auto 2rem;
+    padding: 0 2rem;
+  }
+  .audio-player {
+    background: var(--night);
+    border: 1px solid rgba(200,150,62,0.25);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .audio-play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: none;
+    cursor: pointer;
+    color: var(--night);
+    font-size: 1.2rem;
+  }
+  .audio-play-btn:hover { background: var(--gold-light); transform: scale(1.05); }
+  .audio-info { flex: 1; }
+  .audio-label {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .audio-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .audio-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, var(--amber), var(--gold));
+  }
+  .audio-time {
+    font-family: var(--font-title);
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.3rem;
+  }
+  .carousel-wrap {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+  }
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 16/9;
+    background: var(--night);
+  }
+  .carousel-slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+  }
+  .carousel-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(12,11,8,0.85), transparent);
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,240,232,0.9);
+    text-align: left;
+    line-height: 1.4;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(14,13,11,0.7);
+    border: 1px solid rgba(200,150,62,0.4);
+    color: var(--gold);
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+  .carousel-btn.prev { left: 0.75rem; }
+  .carousel-btn.next { right: 0.75rem; }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(200,150,62,0.3);
+    cursor: pointer;
+  }
+  .carousel-dot.active { background: var(--gold); transform: scale(1.3); }
+  
+  /* Video 2 cột - tỉ lệ 60% video, 40% text */
+  .two-col-sticky {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    gap: var(--col-gap);
+    align-items: start;
+  }
+  .sticky-video-col {
+    position: sticky;
+    top: 2rem;
+  }
+  .video-embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+  .video-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-caption {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-top: 0.6rem;
+    text-align: center;
+  }
+  .text-col p {
+    font-size: 22px;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+  
+  /* Ảnh chèn giữa đoạn (phong cách báo) */
+  .inline-image {
+    margin: 2rem auto;
+    text-align: center;
+  }
+  .inline-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(200, 150, 62, 0.3);
+  }
+  .inline-image figcaption {
+    font-size: 0.8rem;
+    color: #8b5e0a;
+    margin-top: 0.6rem;
+    font-style: italic;
+    font-family: var(--font-title);
+    letter-spacing: 0.05em;
+  }
+  
+  @media (max-width: 768px) {
+    .two-col-sticky { grid-template-columns: 1fr; }
+    .sticky-video-col { position: static; }
+  }
+  .two-col-finale {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .chapter-intro {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem 1.5rem;
+  }
+  .chapter-intro p {
+    font-size: 22px;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+  /* Phần kết thúc bài báo (closing message) - ẩn đi, thay bằng footer mới */
+  .closing-message { display: none; }
+  .pull-quote { display: none; }
+
+  /* ===== FOOTER MỚI ===== */
+  .article-footer-new {
+    background: var(--night-deep);
+    border-top: 3px solid var(--gold);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    color: var(--paper);
+  }
+  .footer-pub-date {
+    font-family: var(--font-title);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(200,150,62,0.65);
+    margin-bottom: 2rem;
+  }
+  .footer-divider-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+  }
+  .footer-divider-top::before, .footer-divider-top::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,150,62,0.6));
+  }
+  .footer-divider-top::after {
+    background: linear-gradient(to left, transparent, rgba(200,150,62,0.6));
+  }
+  .footer-star {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+  }
+  .footer-credits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem 3rem;
+    max-width: 640px;
+    margin: 0 auto 2.2rem;
+  }
+  @media (max-width: 540px) {
+    .footer-credits-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  }
+  .footer-credit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .footer-credit-label {
+    font-family: var(--font-title);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .footer-credit-value {
+    font-family: var(--serif-body);
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.5;
+  }
+  .footer-bottom-rule {
+    width: 100%;
+    max-width: 400px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,150,62,0.35), transparent);
+    margin: 0 auto 1.4rem;
+  }
+  .footer-brand-line {
+    font-family: var(--font-title);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(200,150,62,0.4);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top-bar"></div>
+  <div class="hero-masthead">
+    <span class="hero-masthead-brand">E-Magazine · Phóng sự</span>
+    <span class="hero-masthead-tag"><i class="fa-solid fa-moon"></i> &nbsp; Hà Nội về đêm</span>
+  </div>
+  <div class="hero-bg" id="parallaxBg"></div>
+  <div class="hero-content">
+    <div class="hero-ornament"><span class="hero-ornament-icon"><i class="fa-solid fa-star"></i></span></div>
+    <p class="hero-kicker"><i class="fa-solid fa-moon"></i> Phóng sự · Hà Nội</p>
+    <h1>Những Đốm Sáng<br>Kiên Cường<br>Trong Màn Đêm<br>Đô Thị</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Hà Nội của những phút cuối cùng trong ngày vẫn có những con người còn thức, lấy màn đêm làm không gian mưu sinh — những đốm sáng nhỏ bé nhưng kiên cường, giữ cho nhịp sống đô thị không ngừng vận động.</p>
+  </div>
+  <div class="scroll-cue"><i class="fa-solid fa-chevron-down"></i><span>Cuộn xuống</span></div>
+</header>
+
+<div class="article-wrap">
+  <!-- Chương 1 - đã xóa số chương -->
+  <div class="chapter-heading fade-in"><h2>Khu chợ "không bao giờ ngủ"</h2></div>
+  <div class="chapter-intro fade-in">
+    <p>Hà Nội về đêm, hầu hết mọi người kết thúc công việc, trở về mái ấm sau một ngày mệt mỏi. Đó cũng là lúc những người làm nghề cửu vạn, những tiểu thương tại chợ Long Biên bắt đầu vòng tròn mưu sinh của mình.</p>
+    <p>Chợ Long Biên là chợ đầu mối lớn và nổi tiếng bậc nhất Hà thành, là khu chợ "không bao giờ ngủ". Bắt đầu từ 10h tối, những chiếc xe của thương lái chở đầy các mặt hàng từ nông sản đến thực phẩm đã tới cổng chợ. Đây là lúc những người làm nghề cửu vạn chiếm lấy không gian của màn đêm bằng những tiếng hò gọi, những chiếc xe kéo chất đầy rổ hàng và bằng những bờ vai ướt đẫm mồ hôi.</p>
+    <p>Hàng hóa, thực phẩm thiết yếu từ chợ Long Biên sẽ được phân phối đến các chợ dân sinh khác trên khắp thành phố. Thứ mà người làm nghề cửu vạn kéo trên vai chính là một phần dưỡng chất nuôi sống thành phố trong ngày mai. Công việc đầy vất vả nhưng lại là con đường để họ mưu sinh, bám lấy thủ đô hoa lệ.</p>
+  </div>
+
+  <!-- Ảnh nền anh Ba -->
+  <section class="photo-bg-section fade-in">
+    <div class="photo-bg-img" id="photoBgImg"></div>
+    <div class="photo-bg-overlay"></div>
+    <div class="photo-bg-content">
+      <p>Anh Đức, hay mấy người quen biết anh thường gọi anh là Ba, đã làm công việc vất sức lấy tiền này đã hơn mười năm nay. Hơn 30 tuổi, anh Ba đã gắn bó và thấu hiểu hết những khó khăn vất vả của nghề cứu vạn. Anh cảm thấy tự hào, trước hết là kiếm được tiền cho gia đình, rồi tự hào về công việc đàng hoàng của mình.</p>
+      <div class="interview-block fade-in">
+        Lao động ngoài trời nặng nhọc, kéo mấy tạ hàng trên lưng trong 9–10 tiếng một ngày nhưng cũng có ý nghĩa "kéo hàng cho người ta bán, cho có người mua" của nó.
+        <span class="interview-speaker">— ANH BA, CỨU VẠN CHỢ LONG BIÊN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audio (đặt trước infographic) -->
+  <div class="audio-wrap fade-in">
+    <div class="audio-player">
+      <button class="audio-play-btn" id="playBtn"><i class="fa-solid fa-play" id="playIcon"></i></button>
+      <div class="audio-info">
+        <span class="audio-label"><i class="fa-solid fa-microphone-lines"></i> Âm thanh chợ Long Biên</span>
+        <div class="audio-track" id="audioTrack"><div class="audio-progress" id="audioProgress"></div></div>
+        <span class="audio-time" id="audioTime">0:00 / 0:00</span>
+      </div>
+    </div>
+    <audio id="audioEl" src="https://www.image2url.com/r2/default/audio/1780934931206-39b3fa61-7c7a-47d8-83a5-2fab6e0d0a14.mp3" preload="metadata"></audio>
+  </div>
+
+  <!-- Infographic -->
+  <section class="infographic fade-in">
+    <div class="infographic-inner">
+      <div class="infographic-title"><i class="fa-solid fa-chart-bar"></i> Dữ liệu & Nhịp điệu</div>
+      <h3>Một đêm ở chợ Long Biên</h3>
+      <div class="infographic-grid">
+        <div>
+          <div class="timeline-title"><i class="fa-regular fa-clock"></i> Dòng thời gian</div>
+          <div class="timeline-wrap">
+            <div class="timeline-entry fade-in"><div class="t-dot"></div><div><span class="t-time">18:00</span><div class="t-desc">Phiên chợ đêm bắt đầu hoạt động, tiểu thương dọn hàng</div></div></div>
+            <div class="timeline-entry fade-in"><div class="t-dot"></div><div><span class="t-time">22:00 – 23:30</span><div class="t-desc">Hàng hóa từ các tỉnh đổ về nhiều nhất, cửu vạn bắt đầu bốc xếp</div></div></div>
+            <div class="timeline-entry fade-in"><div class="t-dot"></div><div><span class="t-time">02:00 – 04:00</span><div class="t-desc">Giờ cao điểm bán hàng, chợ đông đúc nhất trong đêm</div></div></div>
+            <div class="timeline-entry fade-in"><div class="t-dot"></div><div><span class="t-time">Bình minh</span><div class="t-desc">Chợ tan dần, xe chở hàng tỏa ra khắp thành phố</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="chart-title"><i class="fa-solid fa-truck-ramp-box"></i> Số xe bốc xếp của một cửu vạn / ngày</div>
+          <div class="chart-bar-row fade-in" data-pct="50"><div class="bar-label"><span>Ngày thường</span><strong>5–6 xe</strong></div><div class="bar-track"><div class="bar-fill normal"></div></div></div>
+          <div class="chart-bar-row fade-in" data-pct="100"><div class="bar-label"><span>Cuối tuần / Rằm / Lễ</span><strong>10–12 xe</strong></div><div class="bar-track"><div class="bar-fill special"></div></div></div>
+          <div class="stats-row">
+            <div class="stat-box fade-in"><span class="stat-val">10–11h</span><span class="stat-lbl">Thời gian làm việc mỗi ngày</span></div>
+            <div class="stat-box fade-in"><span class="stat-val">4–5 tạ</span><span class="stat-lbl">Trọng lượng mỗi xe hàng</span></div>
+            <div class="stat-box fade-in"><span class="stat-val">200–300K</span><span class="stat-lbl">Thu nhập mỗi ngày (VNĐ)</span></div>
+            <div class="stat-box fade-in"><span class="stat-val">×2</span><span class="stat-lbl">KLCV ngày rằm & lễ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nội dung tiếp theo của chương 1 -->
+  <div class="chapter-intro fade-in">
+    <p>Còn với các tiểu thương bán buôn bán lẻ, đây là lúc họ vừa bán vừa nhập hàng hoá của mình cho ngày hôm sau. Đây là công việc đã gắn bó với chú Đặng Văn Lành — một tiểu thương bán buôn thuỷ sản tại chợ Long Biên gần 25 năm. Làm việc với giờ giấc ngược với nhịp sinh học như vậy sẽ ảnh hưởng đến sức khoẻ, chú Lành tâm sự, nhưng với những người đã gắn bó với "lối sống" của chợ buôn chợ bán thì lâu dần rồi cũng sẽ quen.</p>
+    <p>Với nhiều người, đây là một công việc rất vất vả, cần nhanh nhẹn và cả sự kiên trì. Còn chú Lành luôn thấu hiểu rõ khó khăn và cũng tìm thấy điều khiến mình luôn gắn bó với công việc.</p>
+    <div class="interview-block fade-in">
+      Công việc kiếm sống mà, mình có nghề tử tế buôn bán đàng hoàng, kiếm đc tiền lo cho con cái thôi. Mà mình cũng biết mình cũng góp phần cho kinh tế thành phố, mình nhập hàng cho người dân có thức ăn chứ.
+      <span class="interview-speaker">— Chú Đặng Văn Lành, tiểu thương thuỷ sản 25 năm</span>
+    </div>
+    <p>Đằng sau cuộc sống thường nhật được vận hành trơn tru của thành phố là sự nỗ lực không ngừng nghỉ của biết bao người lao động về đêm như chú Lành. Những người sống cùng chợ đầu mối ấy cung cấp nhu yếu phẩm cho người dân, cũng chính là nuôi sống cả thành phố.</p>
+  </div>
+
+  <!-- Carousel (đã đổi thứ tự ảnh 2 và 3, caption cập nhật) -->
+  <div class="carousel-wrap fade-in">
+    <div class="carousel" id="carousel">
+      <div class="carousel-slides" id="carouselSlides">
+        <div class="carousel-slide">
+          <img src="https://i.ibb.co/cKyXHTt5/nh-1.jpg" alt="Chợ Long Biên 1" loading="lazy">
+          <div class="slide-caption">Chú Lành cùng gia đình lọc thủy sản sau khi nhập hàng vào giữa đêm tại khu thủy hải sản chợ Long Biên</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://i.ibb.co/tPMhCsWD/nh-3.jpg" alt="Chợ Long Biên 3" loading="lazy">
+          <div class="slide-caption">Các tiểu thương khu rau củ bắt đầu lấy hàng bày bán cho ngày hôm sau</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://i.ibb.co/C3KM3kC2/nh-2.jpg" alt="Chợ Long Biên 2" loading="lazy">
+          <div class="slide-caption">Chợ Long Biên tấp nhập những xe cửu vạn kéo hàng, trải dài từ cổng chợ tới những khu buôn bán</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://i.ibb.co/FkP4VSQz/nh-4.jpg" alt="Chợ Long Biên 4" loading="lazy">
+          <div class="slide-caption">Chợ Long Biên tấp nhập những xe cửu vạn kéo hàng, trải dài từ cổng chợ tới những khu buôn bán</div>
+        </div>
+      </div>
+      <button class="carousel-btn prev" id="carPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="carousel-btn next" id="carNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="carousel-dots" id="carDots"></div>
+  </div>
+
+  <div class="rule fade-in"><span class="rule-icon"><i class="fa-solid fa-star"></i></span></div>
+
+  <!-- Chương 2 - không số, với tỉ lệ video 60% - text 40% -->
+  <div class="chapter-heading fade-in"><h2>Những con người thức trắng đêm cùng đường phố, chọn màn đêm làm không gian mưu sinh</h2></div>
+
+  <div class="two-col-sticky">
+    <div class="sticky-video-col fade-in">
+      <div class="video-embed">
+        <iframe 
+          src="https://player.vimeo.com/video/1199664957?badge=0&autopause=0&player_id=0&app_id=58479" 
+          frameborder="0" 
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          title="Nhóm 6 - Biên Tập Đa Phương Tiện">
+        </iframe>
+      </div>
+      <p class="video-caption"><i class="fa-solid fa-video"></i> Lao động đêm trên đường phố Hà Nội</p>
+    </div>
+    <div class="text-col fade-in">
+      <p>Sau nửa đêm là lúc đường phố yên tĩnh nhất. Rời xa khỏi sự hối hả của chợ đầu mối, thứ ánh sáng duy nhất còn chiếu trên những con đường phố là ánh đèn đường và đèn xe qua lại. Thứ âm thanh còn vang lên rõ nhất lúc này chính là tiếng động cơ lăn bánh của những tài xế xe ôm công nghệ và tiếng chổi tre quét rác, tiếng kéo thùng rác của những cô bác lao công.</p>
+      <p>Giữa phố thị không ngủ, có những bóng dáng đã quen với việc đánh đổi nhịp sinh học của mình để mưu sinh. Công việc trong màn đêm lặng lẽ, vất vả, nhưng chính họ là những người nối tiếp dòng chảy sự sống của thành phố. Những người chạy xe trong đêm chấp nhận sự vất vả và nguy hiểm đi đường lúc trời tối để kiếm được chút cước phí nhỉnh hơn.</p>
+      <p>Dù bận học, bận làm vào ban ngày, nhiều người vẫn miệt mài nhận những cuốc xe đêm để kiếm thêm phí sinh hoạt giúp đỡ gia đình, để nuôi những ước mơ khác. Chính họ là những người góp mình vào sự phát triển kinh tế đêm của thành phố, lấy hi vọng về một cuộc sống đầy đủ hơn mà giúp ánh đèn của thành phố không bao giờ tắt.</p>
+      <p>Vẫn không gian đường phố ấy, nhưng âm thanh tiếng chổi tre lại đều đều mà khô khốc hơn nhiều. Những người lao công, công nhân vệ sinh môi trường bắt đầu quét rác, phân loại rác rồi gò lưng đẩy chiếc xe rác đã đầy ắp đi tập kết. Đôi tay họ không có một phút giây ngơi nghỉ, thoăn thoắt gom gọn đống rác vào lề, chất lên thùng, rồi chờ đợi xe chở rác đến.</p>
+      <p>Khó khăn vất vả nhiều, đọng lại thành giọt mồ hôi thấm ướt lưng áo. Thế nhưng, những người làm công việc "tút tát" lại diện mạo cho đường phố ấy vẫn luôn cảm thấy tự hào, cảm thấy yêu cái nghề giúp ích cho xã hội mình đã gắn bó suốt bao năm. Điều đó khiến những nhịp chổi vẫn kiên cường khua đi cái bừa bộn, trả lại sự tinh tươm cho đường phố trước khi bình minh ló rạng.</p>
+    </div>
+  </div>
+
+  <div class="rule fade-in"><span class="rule-icon"><i class="fa-solid fa-sun"></i></span></div>
+
+  <!-- Chương 3 - có ảnh chèn giữa, và khoảng cách đoạn đã được đồng nhất -->
+  <div class="chapter-heading fade-in"><h2>Bình minh từ những giọt mồ hôi</h2></div>
+  
+  <!-- Đoạn 1 (trước ảnh) -->
+  <div class="chapter-intro fade-in">
+    <p>Khi bầu trời xuất hiện những tia sáng đầu tiên, những người cao tuổi bắt đầu đi bộ tập thể dục trên quảng trường. Các quán phở sáng bắc bếp lục bục sôi. Đó là khoảnh khắc của sự giao thoa kỳ diệu, thủ đô lại trở về với nhịp sống hối hả ban ngày.</p>
+    <p>Lúc này, cô Lê vừa tháo đôi găng tay cao su ướt đẫm mồ hôi, cất chiếc chổi tre lên chiếc xe rác đẩy về điểm tập kết. Còn tại chợ Long Biên, anh Ba cùng đội cửu vạn và các thương lái cũng đã ngơi tay, người đi ăn uống cho lại sức, người thì trở về nhà để nghỉ ngơi. Nhịp sống khác đã bắt đầu từ những dòng xe máy chở đầy hoa quả tỏa đi khắp các ngả đường thủ đô.</p>
+  </div>
+
+  <!-- Ảnh mới (đã thay link) - phong cách báo -->
+  <figure class="inline-image fade-in">
+    <img src="https://i.ibb.co/fzH06ZS7/Chat-GPT-Image-14-05-59-9-thg-6-2026-1.png" alt="Cảnh bình minh tại chợ Long Biên">
+    <figcaption>Khoảnh khắc bình minh tại chợ Long Biên, khi những người lao động kết thúc một đêm mưu sinh</figcaption>
+  </figure>
+
+  <!-- Đoạn 2 (sau ảnh) và các đoạn kết - khoảng cách đã được sửa đồng nhất -->
+  <div class="chapter-intro fade-in">
+    <p>Thành phố thức dậy mỗi sáng nhờ những con người đã thức trắng đêm. Những con đường sạch sẽ không tự nhiên mà có, những mớ rau non, trái cây tươi trên bàn ăn mỗi sáng không tự nhiên xuất hiện. Sự vận hành trơn tru của một đô thị hiện đại không nằm trọn trong những khu kinh tế thương mại, dịch vụ du lịch đêm, mà nó mang dấu ấn đậm nét từ những bàn tay chai sạn của những người lao động trong màn đêm, đặc biệt là lực lượng lao động phi chính thức.</p>
+    <p>Dù thiếu vắng các thiết chế an sinh xã hội vững chắc, dù phải đối mặt với muôn vàn khắc nghiệt của điều kiện làm việc, họ vẫn không ngừng cố gắng.</p>
+    <p>Hà Nội chưa bao giờ ngủ, nhờ những giọt mồ hôi rơi trong thầm lặng. Mỗi cuộc đời lặn lội dưới ánh đèn đường không phải là những cái bóng vật vờ, mà là những đốm sáng kiên cường. Những đốm sáng ấy xứng đáng được nhìn nhận, được bảo vệ và được tôn vinh như những mảnh ghép không thể thiếu, giữ cho nhịp tim của thành phố luôn đập mạnh mẽ và tràn đầy năng lượng.</p>
+  </div>
+
+  <!-- Footer mới -->
+  <footer class="article-footer-new">
+    <div class="footer-pub-date">Ngày xuất bản: 31/5/2026</div>
+    <div class="footer-divider-top"><span class="footer-star">✦ ✦ ✦</span></div>
+    <div class="footer-credits-grid">
+      <div class="footer-credit-item">
+        <span class="footer-credit-label">Chỉ đạo thực hiện</span>
+        <span class="footer-credit-value">Nhóm 6 Biên tập Đa phương tiện Kíp 3</span>
+      </div>
+      <div class="footer-credit-item">
+        <span class="footer-credit-label">Nội dung</span>
+        <span class="footer-credit-value">Nguyễn Quốc · Hải Anh</span>
+      </div>
+      <div class="footer-credit-item">
+        <span class="footer-credit-label">Trình bày</span>
+        <span class="footer-credit-value">Quỳnh Trang · Ngọc Hải</span>
+      </div>
+      <div class="footer-credit-item">
+        <span class="footer-credit-label">Nguồn tư liệu</span>
+        <span class="footer-credit-value">Nhóm 6</span>
+      </div>
+    </div>
+    <div class="footer-bottom-rule"></div>
+    <div class="footer-brand-line">E-Magazine · Phóng sự · Hà Nội về đêm</div>
+  </footer>
+</div>
+
+<script>
+  // Parallax
+  const parallaxBg = document.getElementById('parallaxBg');
+  const photoBgImg = document.getElementById('photoBgImg');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        if (parallaxBg) parallaxBg.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+        if (photoBgImg) {
+          const rect = photoBgImg.closest('.photo-bg-section')?.getBoundingClientRect();
+          if (rect) photoBgImg.style.transform = `translateY(${-rect.top * 0.18}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Fade-in Observer
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        const bars = e.target.querySelectorAll('.bar-fill');
+        bars.forEach(bar => {
+          const row = bar.closest('[data-pct]');
+          if (row) bar.style.width = row.dataset.pct + '%';
+        });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => io.observe(el));
+
+  const barRows = document.querySelectorAll('.chart-bar-row');
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fill = e.target.querySelector('.bar-fill');
+        if (fill) fill.style.width = e.target.dataset.pct + '%';
+        barIo.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  barRows.forEach(r => barIo.observe(r));
+
+  // Audio Player
+  const audioEl = document.getElementById('audioEl');
+  const playBtn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const audioProgress = document.getElementById('audioProgress');
+  const audioTime = document.getElementById('audioTime');
+  const audioTrack = document.getElementById('audioTrack');
+  function fmt(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+  }
+  playBtn.addEventListener('click', () => {
+    if (audioEl.paused) {
+      audioEl.play();
+      playIcon.className = 'fa-solid fa-pause';
+    } else {
+      audioEl.pause();
+      playIcon.className = 'fa-solid fa-play';
+    }
+  });
+  audioEl.addEventListener('timeupdate', () => {
+    if (!audioEl.duration) return;
+    const pct = (audioEl.currentTime / audioEl.duration) * 100;
+    audioProgress.style.width = pct + '%';
+    audioTime.textContent = `${fmt(audioEl.currentTime)} / ${fmt(audioEl.duration)}`;
+  });
+  audioEl.addEventListener('ended', () => {
+    playIcon.className = 'fa-solid fa-play';
+    audioProgress.style.width = '0%';
+  });
+  audioTrack.addEventListener('click', (e) => {
+    const rect = audioTrack.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    audioEl.currentTime = pct * audioEl.duration;
+  });
+  audioEl.addEventListener('error', () => {
+    const playerDiv = document.querySelector('.audio-player');
+    if (playerDiv) playerDiv.innerHTML = '<p style="color:#c8963e;">⚠️ Không thể tải âm thanh.</p>';
+  });
+
+  // Carousel
+  const slides = document.getElementById('carouselSlides');
+  const dotsWrap = document.getElementById('carDots');
+  const totalSlides = 4;
+  let current = 0;
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('button');
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  function goTo(n) {
+    current = (n + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  document.getElementById('carPrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('carNext').addEventListener('click', () => goTo(current + 1));
+  let autoplay = setInterval(() => goTo(current + 1), 5000);
+  const carouselEl = document.getElementById('carousel');
+  carouselEl.addEventListener('mouseenter', () => clearInterval(autoplay));
+  carouselEl.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo(current + 1), 5000); });
+  let touchStartX = 0;
+  slides.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive: true});
+  slides.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+  });
+</script>
+</body>
+</html>
